@@ -45,12 +45,14 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <Card className="border-primary/10 shadow-lg shadow-primary/5 backdrop-blur-sm">
+        <div className="grid place-items-center">
+          <Card className="w-full max-w-2xl border-primary/10 shadow-lg shadow-primary/5 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle className="font-serif text-2xl text-primary">Contact Info</CardTitle>
+              <CardTitle className="font-serif text-2xl text-primary">
+                Contact Info
+              </CardTitle>
               <CardDescription>
-                For corrections, photographs, lineage notes, and historical context.
+                For corrections, adding new family members, or updating missing details of existing members.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
@@ -58,23 +60,6 @@ export default function ContactPage() {
               <ContactLine icon={Mail} label="Email Address" value="muneebashraf.edu@gmail.com" />
               <ContactLine icon={Phone} label="Phone Number" value="+92 300 6275648" />
               <ContactLine icon={MessageCircle} label="WhatsApp Number" value="+92 300 6275648" />
-            </CardContent>
-          </Card>
-
-          <Card className="border-border/70 bg-card/90 shadow-md">
-            <CardHeader>
-              <CardTitle className="font-serif text-xl text-primary">What to send</CardTitle>
-              <CardDescription>
-                A short list of the most useful updates for the family record.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="rounded-lg border border-border/60 bg-background/70 px-4 py-3">Missing birth or death dates</li>
-                <li className="rounded-lg border border-border/60 bg-background/70 px-4 py-3">Corrections to names, branches, or relationships</li>
-                <li className="rounded-lg border border-border/60 bg-background/70 px-4 py-3">Biographies, occupation details, and family stories</li>
-                <li className="rounded-lg border border-border/60 bg-background/70 px-4 py-3">Scanned photographs and supporting documents</li>
-              </ul>
             </CardContent>
           </Card>
         </div>
