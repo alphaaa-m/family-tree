@@ -42,23 +42,22 @@ export default function ContactPage() {
           </h1>
           <p className="mt-4 text-base text-muted-foreground sm:text-lg">
             Use the details below to send corrections, historical notes, and family records.
-            These values are clearly labelled placeholders until you confirm the final contact information.
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Card className="border-primary/10 shadow-lg shadow-primary/5 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle className="font-serif text-2xl text-primary">Reach the archive team</CardTitle>
+              <CardTitle className="font-serif text-2xl text-primary">Contact Info</CardTitle>
               <CardDescription>
                 For corrections, photographs, lineage notes, and historical context.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
-              <ContactLine icon={UserRound} label="Contact Person Name" value="Placeholder: Family Archive Coordinator" />
-              <ContactLine icon={Mail} label="Email Address" value="placeholder@family-archive.example" />
-              <ContactLine icon={Phone} label="Phone Number" value="+92 300 000 0000" />
-              <ContactLine icon={MessageCircle} label="WhatsApp Number" value="+92 300 000 0000" />
+              <ContactLine icon={UserRound} label="Contact Person Name" value="Muneeb Ashraf" />
+              <ContactLine icon={Mail} label="Email Address" value="muneebashraf.edu@gmail.com" />
+              <ContactLine icon={Phone} label="Phone Number" value="+92 300 6275648" />
+              <ContactLine icon={MessageCircle} label="WhatsApp Number" value="+92 300 6275648" />
             </CardContent>
           </Card>
 

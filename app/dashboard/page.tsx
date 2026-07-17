@@ -105,30 +105,8 @@ export default function DashboardPage() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Branches</CardTitle>
-              <Milestone className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{stats.totalBranches}</div>
-              <p className="text-xs text-muted-foreground mt-1">Distinct family lines</p>
-            </CardContent>
-          </Card>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Largest Branch</CardTitle>
-              <Clock className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-xl font-bold truncate" title={stats.largestBranch}>{stats.largestBranch}</div>
-              <p className="text-xs text-muted-foreground mt-1">{stats.maxBranchCount} members</p>
-            </CardContent>
-          </Card>
-        </motion.div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -146,12 +124,6 @@ export default function DashboardPage() {
                     <Users className="h-10 w-10 text-primary" />
                   </div>
                   <h3 className="font-serif text-2xl font-bold text-primary mb-2">{stats.rootAncestor.name}</h3>
-                  <p className="text-sm text-muted-foreground mb-4 font-medium">
-                    {stats.rootAncestor.dob || '?'} - {stats.rootAncestor.dod || '?'}
-                  </p>
-                  <p className="text-sm text-foreground line-clamp-3 italic">
-                    &quot;{stats.rootAncestor.biography}&quot;
-                  </p>
                   <Link href={`/tree`} className="mt-6">
                     <Button variant="outline" className="border-primary text-primary" onClick={() => useFamilyStore.getState().setSelectedMember(stats.rootAncestor!.id)}>
                       View in Tree

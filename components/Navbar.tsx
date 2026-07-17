@@ -12,7 +12,6 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/tree', label: 'Family Tree' },
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/timeline', label: 'Timeline' },
   { href: '/contact', label: 'Contact' },
 ];
 

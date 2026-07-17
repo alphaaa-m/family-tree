@@ -41,45 +41,11 @@ export default function Home() {
                 Explore the Tree
               </Button>
             </Link>
-            <Link href="/timeline">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto text-base gap-2 border-primary text-primary hover:bg-primary/5">
-                <Clock className="h-5 w-5" />
-                View Timeline
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-primary/5 border-t">
-        <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-2xl border shadow-sm">
-              <div className="h-12 w-12 rounded-full bg-secondary/20 flex items-center justify-center mb-4 text-secondary">
-                <Users className="h-6 w-6" />
-              </div>
-              <h3 className="font-serif text-xl font-bold mb-2 text-primary">Discover Relatives</h3>
-              <p className="text-muted-foreground">Navigate through generations and explore the branches that make up our family.</p>
-            </div>
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-2xl border shadow-sm">
-              <div className="h-12 w-12 rounded-full bg-secondary/20 flex items-center justify-center mb-4 text-secondary">
-                <BookOpen className="h-6 w-6" />
-              </div>
-              <h3 className="font-serif text-xl font-bold mb-2 text-primary">Read Biographies</h3>
-              <p className="text-muted-foreground">Learn about the lives, achievements, and journeys of our ancestors.</p>
-            </div>
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-2xl border shadow-sm">
-              <div className="h-12 w-12 rounded-full bg-secondary/20 flex items-center justify-center mb-4 text-secondary">
-                <Clock className="h-6 w-6" />
-              </div>
-              <h3 className="font-serif text-xl font-bold mb-2 text-primary">Trace History</h3>
-              <p className="text-muted-foreground">Follow the timeline of our family&apos;s migration and historical milestones.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
+
       {/* Footer */}
       <footer className="border-t py-8 bg-background">
         <div className="container px-4 md:px-6 flex flex-col md:flex-row items-center justify-between text-sm text-muted-foreground">
