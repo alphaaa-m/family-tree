@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-heritage-green: #1a2f23;
+  --color-heritage-gold: #b8860b;
+  --color-heritage-ivory: #fdfcf8;
+  --color-heritage-brown: #3e2723;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  :root {
+    --background: #fdfcf8;
+    --foreground: #3e2723;
+    
+    --card: #ffffff;
+    --card-foreground: #3e2723;
+    
+    --popover: #ffffff;
+    --popover-foreground: #3e2723;
+    
+    --primary: #1a2f23;
+    --primary-foreground: #e5d5b0;
+    
+    --secondary: #b8860b;
+    --secondary-foreground: #1a2f23;
+    
+    --muted: #f4f1ea;
+    --muted-foreground: #8d7b5b;
+    
+    --accent: #eef5f1;
+    --accent-foreground: #1a2f23;
+    
+    --destructive: #7f1d1d;
+    --destructive-foreground: #fdfcf8;
+    
+    --border: #d4c5a1;
+    --input: #d4c5a1;
+    --ring: #b8860b;
+    
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-serif);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* React Flow custom styles to blend with the heritage theme */
+.react-flow__pane {
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAzNGgydi0yaC0yek0zMCAzMGgydi0yaC0yek0yNCAyNmgydi0yaC0yek0xOCAyMmgydi0yaC0yek0xMiAxOGgydi0yaC0yek02IDE0aDJ2LTJoLTJ6TTAgMTBoMnYtMmgtMnoiIGZpbGw9IiNkNGM1YTEiIGZpbGwtb3BhY2l0eT0iLjE1Ii8+PC9nPjwvc3ZnPg==");
+  background-size: 60px 60px;
+}
