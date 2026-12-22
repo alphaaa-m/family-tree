@@ -3,9 +3,10 @@ import { ArrowRight, ChevronRight, X } from 'lucide-react';
 import { useFamilyStore } from '@/store/useFamilyStore';
 import type { FamilyMember } from '@/types';
 
-export function MemberDetailsPanel({ member, onExplore }: {
+export function MemberDetailsPanel({ member, onExplore, onHighlight }: {
   member: FamilyMember;
   onExplore: (id: string) => void;
+  onHighlight: (id: string) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const select = useFamilyStore(s => s.setSelectedMember);
@@ -42,6 +43,7 @@ export function MemberDetailsPanel({ member, onExplore }: {
         {member.profileImage && <img className="rounded-full object-cover size-20" src={member.profileImage} alt=""/>}
         <h2 id="person-name" className="text-3xl font-bold">{member.name}</h2>
         <button className="profile-explore" onClick={() => onExplore(member.id)}>Show in branch <ArrowRight size={17}/></button>
+        <button className="profile-relative" onClick={() => onHighlight(member.id)}>Highlight lineage <ArrowRight size={17}/></button>
         {father && <><h3>Father</h3>{relative(father.id)}</>}
         {!!member.sons.length && <><h3>Sons ({member.sons.length})</h3>{member.sons.map(relative)}</>}
         <dl>{info.map(([label,value]) => value && <div key={label}>

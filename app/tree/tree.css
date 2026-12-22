@@ -12,7 +12,7 @@
 }
 .explorer button { cursor: pointer; }
 .explorer button:focus-visible { outline: 3px solid #b8860b; outline-offset: -3px; }
-.tree-tools, .tree-search, .tree-modes, .tree-modes button, .tree-trail, .tree-trail button,
+.tree-tools, .tree-search, .tree-modes, .tree-modes button,
 .tree-focus span, .relative-link, .profile-explore, .profile-relative {
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
   border-bottom: 1px solid var(--rule);
   background: white;
 }
-.tree-title { margin-right: auto; }
+.tree-title { flex-shrink: 0; margin-right: auto; }
 .tree-title h1 { font-size: 28px; font-weight: 700; line-height: 1.25; }
 .tree-title span, .tree-results span, .tree-hint { color: #596a60; font-size: 13px; }
 .tree-search {
@@ -52,12 +52,9 @@
 .tree-results small, .tree-results span { display: block; }
 .tree-results small { padding: 12px; }
 .tree-results button { width: 100%; text-align: left; border-top: 1px solid var(--rule); }
-.tree-modes { background: #eff2ec; padding: 4px; border-radius: 12px; gap: 2px; }
+.tree-modes { flex-shrink: 0; background: #eff2ec; padding: 4px; border-radius: 12px; gap: 2px; }
 .tree-modes button { justify-content: center; padding: 11px 15px; border-radius: 9px; font-weight: 600; font-size: 14px; }
 .tree-modes button[aria-pressed=true], .profile-explore { background: var(--ink); color: white; }
-.tree-trail { flex: none; padding: 0 4%; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--rule); font-size: 14px; }
-.tree-trail button { height: 48px; }
-.tree-trail button:hover { text-decoration: underline; }
 .branch-scroll, .family-map { flex: 1; min-height: 0; }
 .branch-scroll {
   display: flex;
@@ -165,4 +162,118 @@
   .tree-children { padding-left: 12px; }
   .tree-title { max-width: 94px; }
   .tree-title span { font-size: 12px; }
+}
+
+.family-map .highlighted-person .map-card {
+  background: #ffe4a3;
+  color: #15392d;
+  border: 3px solid #754300;
+  box-shadow: 0 0 0 5px white, 0 0 0 10px #eb980c, 0 10px 32px #52310044;
+}
+.map-locator {
+  position: absolute;
+  z-index: 6;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #203d2a22;
+  overflow: hidden;
+}
+.map-locator button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 0;
+}
+.map-locator span { overflow: hidden; text-overflow: ellipsis; }
+.map-locator button:last-child { flex: none; color: white; background: var(--ink); }
+.map-marker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  background: #ffb21f;
+  border: 3px solid #653f00;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px white;
+}
+
+.branch-history {
+  list-style: none;
+  width: min(320px, 100%);
+  margin: 0 auto;
+  padding: 0;
+}
+.branch-history li::after {
+  content: "";
+  display: block;
+  height: 22px;
+  width: 2px;
+  background: var(--line);
+  margin: auto;
+}
+.branch-history button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1px solid #acc4b5;
+  border-radius: 14px;
+  background: #e9f2ec;
+  text-align: left;
+}
+.branch-history button:hover { background: #d5e9dc; }
+.branch-history span {
+  font-size: 12px;
+  color: #426452;
+  flex: none;
+  border-right: 1px solid #b1c8b8;
+  padding-right: 14px;
+}
+.branch-history strong { font: 700 18px/1.3 var(--font-serif), Georgia, serif; }
+.family-map .line-ancestor .map-card {
+  background: #cce6d9;
+  border: 2px solid #387561;
+  color: #173f31;
+}
+.family-map .outside-line .map-card {
+  color: #657069;
+  background: #fafbf9;
+  border: 1px solid #d5dbd4;
+  box-shadow: none;
+}
+.family-map .outside-line .map-card:hover { border-color: #657069; }
+.map-locator button:nth-child(2) { flex: none; border-left: 1px solid var(--rule); }
+@media (max-width: 960px) {
+  .branch-history { width: 100%; }
+}
+@media (max-width: 660px) {
+  .tree-title { display: none; }
+  .tree-modes { width: 100%; }
+  .tree-modes button { flex: 1; padding-inline: 3px; white-space: nowrap; }
+  .tree-tools { padding: 8px 12px; gap: 8px; }
+  .map-locator button { font-size: 13px; padding-inline: 10px; }
+  .map-locator svg { display: none; }
+}
+.map-marker.ancestor-marker {
+  width: 10px;
+  height: 10px;
+  z-index: 4;
+  background: #89bea6;
+  border: 1px solid #235744;
+  box-shadow: none;
 }
