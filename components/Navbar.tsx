@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Leaf, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Button } from './ui/button';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -43,11 +43,6 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/admin">
-              <Button variant="outline" size="sm" className="ml-4 border-secondary text-primary-foreground hover:bg-secondary/20 hover:text-primary-foreground bg-primary">
-                Admin
-              </Button>
-            </Link>
           </nav>
 
           <div className="flex lg:hidden">
@@ -81,11 +76,6 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link href="/admin" onClick={() => setIsOpen(false)}>
-                <Button variant="outline" className="w-full justify-start border-secondary text-primary-foreground bg-transparent">
-                  Admin Access
-                </Button>
-              </Link>
             </nav>
           </motion.div>
         )}
