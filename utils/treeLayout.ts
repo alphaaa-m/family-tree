@@ -5,14 +5,6 @@ import { FamilyMember } from '../types';
 const NODE_WIDTH = 180;
 const NODE_HEIGHT = 80;
 
-const layoutCache = new Map<string, { nodes: Node[]; edges: Edge[] }>();
-
-function buildLayoutKey(members: FamilyMember[]): string {
-  return members
-    .map((member) => `${member.id}:${member.fatherId ?? ''}:${member.sons.join(',')}`)
-    .join('|');
-}
-
 /**
  * Generates a dagre-based top-down layout for the family tree.
  * Accepts a Map for O(1) lookups; the children index drives edge creation
@@ -22,10 +14,6 @@ export const generateTreeLayout = (
   members: FamilyMember[],
   membersMap?: Map<string, FamilyMember>,
 ): { nodes: Node[]; edges: Edge[] } => {
-  const cacheKey = buildLayoutKey(members);
-  const cached = layoutCache.get(cacheKey);
-  if (cached) return cached;
-
   const dagreGraph = new dagre.graphlib.Graph();
   dagreGraph.setDefaultEdgeLabel(() => ({}));
   dagreGraph.setGraph({
@@ -76,7 +64,5 @@ export const generateTreeLayout = (
     };
   });
 
-  const layout = { nodes: layoutedNodes, edges };
-  layoutCache.set(cacheKey, layout);
-  return layout;
+  return { nodes: layoutedNodes, edges };
 };

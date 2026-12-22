@@ -26,11 +26,11 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full border border-secondary flex items-center justify-center text-xs font-bold font-sans">G</div>
-              <span className="font-serif text-xl font-semibold tracking-wide uppercase">Gill Family Heritage</span>
+              <span className="font-serif text-[clamp(13px,4vw,20px)] font-semibold tracking-wide uppercase">Gill Family Heritage</span>
             </Link>
           </div>
           
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -44,14 +44,14 @@ export function Navbar() {
               </Link>
             ))}
             <Link href="/admin">
-              <Button variant="outline" size="sm" className="ml-4 border-secondary text-primary hover:bg-secondary/20 hover:text-primary-foreground bg-primary">
+              <Button variant="outline" size="sm" className="ml-4 border-secondary text-primary-foreground hover:bg-secondary/20 hover:text-primary-foreground bg-primary">
                 Admin
               </Button>
             </Link>
           </nav>
 
-          <div className="flex md:hidden">
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="text-primary-foreground">
+          <div className="flex lg:hidden">
+            <Button variant="ghost" size="icon" aria-label="Toggle navigation" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="text-primary-foreground">
               <Menu className="h-6 w-6" />
             </Button>
           </div>
@@ -65,7 +65,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-secondary/30 overflow-hidden bg-primary"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-65px)] overflow-y-auto lg:hidden border-t border-secondary/30 bg-primary"
           >
             <nav className="flex flex-col space-y-4 p-4">
               {navLinks.map((link) => (
